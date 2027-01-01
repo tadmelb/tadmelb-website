@@ -190,13 +190,16 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <form id="qform">
 <label for="name">Your name</label><input id="name" required autocomplete="name">
 <label for="phone">Phone</label><input id="phone" required autocomplete="tel" inputmode="tel">
+<label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email">
+<input id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label for="suburb">Suburb</label><input id="suburb" required>
 <label for="job">Job type</label>
 <select id="job"><option>Fencing</option><option>Gate / automation</option><option>Decking</option><option>Pergola / carport</option><option>Tradie supply-only package</option><option>Other</option></select>
 <label for="msg">Tell us about the job (approx. length, height, colour, timing)</label>
 <textarea id="msg" rows="4"></textarea>
-<button type="submit">Send Quote Request</button>
-<p style="font-size:.85rem;color:var(--mut);margin-top:10px">Opens your email app addressed to us — attach a photo of the area if you can.</p>
+<button type="submit" id="qbtn">Send Quote Request</button>
+<p id="qstatus" role="status" aria-live="polite" style="font-size:.95rem;margin-top:10px"></p>
+<p style="font-size:.85rem;color:var(--mut);margin-top:10px">Sends straight to us — no email app needed. Prefer email? <a href="mailto:tadmelbconstruction@gmail.com">tadmelbconstruction@gmail.com</a> (attach a photo of the area if you can).</p>
 </form>
 </div></section>
 
@@ -206,10 +209,20 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </div></footer>
 <a class="floatcall" href="tel:+61424163678">📞 Call Nathan</a>
 <script>
-document.getElementById('qform').addEventListener('submit',function(e){e.preventDefault();
-var v=function(id){return document.getElementById(id).value};
-var body='Name: '+v('name')+'\nPhone: '+v('phone')+'\nSuburb: '+v('suburb')+'\nJob type: '+v('job')+'\n\n'+v('msg');
-location.href='mailto:tadmelbconstruction@gmail.com?subject='+encodeURIComponent('Quote request — '+v('job')+' in '+v('suburb'))+'&body='+encodeURIComponent(body);});
+document.getElementById('qform').addEventListener('submit',async function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value.trim()};
+var btn=document.getElementById('qbtn'),st=document.getElementById('qstatus');
+btn.disabled=true;btn.textContent='Sending…';st.textContent='';
+try{
+var r=await fetch('/api/quote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('name'),phone:v('phone'),email:v('email'),suburb:v('suburb'),job:v('job'),msg:v('msg'),company:v('company')})});
+var d=await r.json().catch(function(){return{}});
+if(!r.ok||!d.ok)throw new Error(d.error||'Sending failed');
+st.textContent='✅ Thanks! Your quote request has been sent. We will be in touch soon.';
+e.target.reset();btn.textContent='Sent ✓';
+}catch(err){
+st.innerHTML='Sorry, that did not send. Please call <a href="tel:+61424163678">0424 163 678</a> or email <a href="mailto:tadmelbconstruction@gmail.com">tadmelbconstruction@gmail.com</a>.';
+btn.disabled=false;btn.textContent='Send Quote Request';
+}});
 </script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+{
+  // IMPORTANT: "name" must match the existing Worker name in Cloudflare dashboard.
+  // It is assumed to be the repo name; verify before merging/deploying.
+  "name": "tadmelb-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "tadmelbconstruction@gmail.com",
+      "allowed_sender_addresses": ["quotes@tadmelb.com.au"]
+    }
+  ]
+}
