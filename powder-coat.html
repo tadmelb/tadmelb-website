@@ -79,8 +79,21 @@ footer{background:var(--ink);color:#cfccc2;padding:44px 0;font-size:.92rem}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .floatcall{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--gold);color:#17181a;font-weight:800;padding:14px 22px;border-radius:40px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 @media(min-width:821px){.floatcall{display:none}}
+
+/* 3D Design attention pointer */
+.tab3d{position:relative}
+.tab3d.attn-pulse{animation:attnPulse .55s ease-out}
+@keyframes attnPulse{0%{box-shadow:0 0 0 2px rgba(201,162,39,.35)}35%{box-shadow:0 0 0 6px rgba(227,196,120,.85),0 0 22px rgba(227,196,120,.9);transform:scale(1.045)}100%{box-shadow:0 0 0 2px rgba(201,162,39,.35);transform:scale(1)}}
+.attn-pointer{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.attn-pointer svg{display:block;width:34px;height:34px}
+.attn-pointer .attn-tag{position:absolute;left:26px;top:24px;background:#fff;color:#141414;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.attn-ripple{position:fixed;z-index:9998;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(201,162,39,.7);opacity:0}
+.attn-ripple.go{animation:attnRipple .7s ease-out forwards}
+@keyframes attnRipple{0%{transform:scale(.4);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+@media(max-width:820px){.attn-pointer svg{width:28px;height:28px}.attn-pointer .attn-tag{left:21px;top:20px;font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.attn-pointer,.attn-ripple{display:none}.tab3d.attn-pulse{animation:none}}
 </style>
-</head><body><header><div class="wrap bar"><img src="images/logo.jpg" alt="TADMELB logo"><div class="brand">TADMELB<small>FENCE AND GATE</small></div><nav><a href="index.html#services">Services</a><a href="index.html#about">About</a><a href="index.html#gallery">Gallery</a><a class="tabpc" href="powder-coat.html">Powder Coat</a><a href="index.html#quote">Request a Quote</a><a class="tab3d" href="https://tadmelb3dquote.app">3D Design — Instant Estimate</a></nav></div></header>
+</head><body><header><div class="wrap bar"><img src="images/logo.jpg" alt="TADMELB logo"><div class="brand">TADMELB<small>FENCE AND GATE</small></div><nav><a href="index.html#services">Services</a><a href="index.html#about">About</a><a href="index.html#gallery">Gallery</a><a class="tabpc" href="powder-coat.html">Powder Coat</a><a href="index.html#quote">Request a Quote</a><a class="tab3d" href="3d-design.html">3D Design — Instant Estimate</a></nav></div></header>
 <section style="padding-top:150px"><div class="wrap split">
 <div><div class="kicker">PRIME COAT · Dandenong</div>
 <h1 style="font-size:2.4rem">Powder coating, done in-house.</h1>
@@ -89,4 +102,423 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <div class="cta"><a class="btn btn-gold" href="https://primecoataus.com.au" target="_blank" rel="noopener">Visit PRIME COAT</a><a class="btn btn-ghost" href="tel:+61397064600">Call 03 9706 4600</a></div>
 <p style="margin-top:14px">Unit 4/16 Monterey Road, Dandenong VIC 3175 · Mon–Fri 7:00 AM – 4:00 PM · sales@primecoataus.com</p>
 </div><img src="images/gal4.jpg" alt="Powder coated aluminium fencing by PRIME COAT" style="border-radius:14px;width:100%">
-</div></section><footer><div class="wrap"><p><b>TADMELB Fence and Gate</b> · Unit 5, 17 Monterey Road, Dandenong South VIC 3175 · <a href="tel:+61424163678">0424 163 678</a> · <a href="mailto:tadmelbconstruction@gmail.com">tadmelbconstruction@gmail.com</a></p></div></footer></body></html>
+</div></section><!-- COLOUR-BOARDS-START -->
+<style>
+.cb{background:#111214;color:#fff}
+.cb .lead{color:#cfccc2}
+.cb-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 8px}
+.cb-tab{width:auto;margin:0;padding:10px 20px;border-radius:99px;background:transparent;color:#fff;border:1.5px solid #4a4d55;font-weight:700;cursor:pointer}
+.cb-tab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#17181a}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:26px 18px;margin-top:30px}
+.cb-swatch{background:none;border:0;width:auto;margin:0;padding:0;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.cb-dot{display:block;width:104px;height:104px;max-width:100%;aspect-ratio:1;border-radius:50%;margin:0 auto 10px;border:1px solid rgba(255,255,255,.22);box-shadow:inset -14px -18px 30px rgba(0,0,0,.20),inset 12px 14px 24px rgba(255,255,255,.20),0 14px 28px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cb-swatch:hover .cb-dot,.cb-swatch:focus-visible .cb-dot{transform:scale(1.08) translateY(-4px)}
+.cb-swatch b{display:block;text-align:center;font-size:.95rem;line-height:1.25}
+.cb-swatch span{display:block;text-align:center;color:#b9b6ab;font-size:.8rem}
+.cb-note{color:#a9a69b;font-size:.88rem;margin-top:34px;max-width:760px}
+.cb-view{position:fixed;inset:0;z-index:200;display:none;background:#0b0c0d}
+.cb-view.open{display:block;animation:cbExpand .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes cbExpand{from{clip-path:circle(8% at var(--ox,50%) var(--oy,50%));opacity:.4}to{clip-path:circle(130% at var(--ox,50%) var(--oy,50%));opacity:1}}
+.cb-view canvas{position:absolute;inset:0;width:100%;height:100%}
+.cb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 30%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.cb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;color:#fff}
+.cb-brand{letter-spacing:.24em;font-size:.72rem;font-weight:800;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.cb-close{width:46px;height:46px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;border:1px solid rgba(255,255,255,.5);font-size:1.35rem;cursor:pointer;backdrop-filter:blur(6px)}
+.cb-info{position:absolute;left:22px;right:22px;bottom:158px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.55);pointer-events:none}
+.cb-info .fin{letter-spacing:.28em;font-size:.72rem;font-weight:800;text-transform:uppercase;opacity:.92}
+.cb-info h3{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.02;margin:6px 0}
+.cb-meta{display:flex;gap:10px;flex-wrap:wrap}
+.cb-meta span{background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:99px;font-size:.88rem;backdrop-filter:blur(6px)}
+.cb-cta{position:absolute;right:22px;bottom:158px;background:var(--gold);color:#17181a;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+@media(max-width:700px){.cb-cta{bottom:auto;top:76px;right:20px;padding:10px 15px;font-size:.9rem}.cb-info{bottom:170px}}
+.cb-controls{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(0,0,0,.62) 32%)}
+.cb-motion{display:flex;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:.9rem;max-width:760px;margin:0 auto 12px}
+.cb-motion input{flex:1;width:auto;padding:0;accent-color:var(--gold);height:28px}
+.cb-thumbs{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cb-thumb{flex:0 0 auto;width:auto;margin:0;padding:0;background:none;border:0;cursor:pointer;color:#fff;font:inherit}
+.cb-thumb i{display:block;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:inset -8px -10px 16px rgba(0,0,0,.22),inset 7px 8px 13px rgba(255,255,255,.2)}
+.cb-thumb[aria-current="true"] i{border-color:var(--gold2);transform:scale(1.14)}
+.cb-thumb span{display:block;max-width:64px;font-size:.62rem;line-height:1.15;margin-top:5px;text-align:center;opacity:.9}
+.cb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.45);font-size:1.5rem;cursor:pointer;backdrop-filter:blur(6px)}
+.cb-prev{left:14px}.cb-next{right:14px}
+@media(prefers-reduced-motion:reduce){.cb-view.open{animation:none}.cb-dot{transition:none}}
+</style>
+<section class="cb" id="colours"><div class="wrap">
+<div class="kicker">Colour Boards</div>
+<h2>Colorbond® range colours, powder coated to match.</h2>
+<p class="lead">Tap a colour to see it full-screen with a living finish. Switch colours from the strip below, and use the Motion slider to change the light movement across the surface.</p>
+<div class="cb-tabs" role="group" aria-label="Filter colours">
+<button class="cb-tab" data-filter="All" aria-pressed="true">All 28</button>
+<button class="cb-tab" data-filter="Classic" aria-pressed="false">Classic finish · 22</button>
+<button class="cb-tab" data-filter="Matt" aria-pressed="false">Matt finish · 6</button>
+</div>
+<div class="cb-grid" id="cbGrid"></div>
+<p class="cb-note">Colours shown are from the COLORBOND® steel core colour range; PRIME COAT powder-coat colours are matched to this range. Screen colours are approximate — please confirm with a physical sample before ordering. SA = Solar Absorptance: lower SA means a cooler surface in the sun.</p>
+</div></section>
+<div class="cb-view" id="cbView" role="dialog" aria-modal="true" aria-label="Colour viewer">
+<canvas id="cbCanvas"></canvas><div class="cb-shade"></div>
+<div class="cb-top"><div class="cb-brand">PRIME COAT · Colour Board</div><button class="cb-close" id="cbClose" aria-label="Close colour viewer">&times;</button></div>
+<button class="cb-nav cb-prev" id="cbPrev" aria-label="Previous colour">&#8249;</button>
+<button class="cb-nav cb-next" id="cbNext" aria-label="Next colour">&#8250;</button>
+<div class="cb-info"><div class="fin" id="cbFinish"></div><h3 id="cbName"></h3><div class="cb-meta"><span id="cbSA"></span><span id="cbHex"></span><span>Powder coat matched to range</span></div></div>
+<a class="cb-cta" href="index.html#quote">Request this colour</a>
+<div class="cb-controls">
+<label class="cb-motion" for="cbMotion">Motion <input type="range" id="cbMotion" min="0" max="100" value="45" aria-label="Motion intensity"> <span id="cbMotionVal">45</span></label>
+<div class="cb-thumbs" id="cbThumbs"></div>
+</div></div>
+<script>
+(function(){
+var COLOURS=[{"name": "Dover White", "hex": "#F6F6F1", "sa": 0.28, "finish": "Classic"}, {"name": "Surfmist", "hex": "#DFDDCF", "sa": 0.33, "finish": "Classic"}, {"name": "Evening Haze", "hex": "#C1BDA4", "sa": 0.43, "finish": "Classic"}, {"name": "Southerly", "hex": "#CFD0CE", "sa": 0.4, "finish": "Classic"}, {"name": "Dune", "hex": "#A9A79F", "sa": 0.48, "finish": "Classic"}, {"name": "Paperbark", "hex": "#C6B99E", "sa": 0.43, "finish": "Classic"}, {"name": "Classic Cream", "hex": "#E9D9B5", "sa": 0.33, "finish": "Classic"}, {"name": "Shale Grey", "hex": "#B3B8B2", "sa": 0.44, "finish": "Classic"}, {"name": "Bluegum", "hex": "#889395", "sa": 0.57, "finish": "Classic"}, {"name": "Windspray", "hex": "#7D8383", "sa": 0.6, "finish": "Classic"}, {"name": "Gully", "hex": "#7E776F", "sa": 0.64, "finish": "Classic"}, {"name": "Jasper", "hex": "#665D52", "sa": 0.67, "finish": "Classic"}, {"name": "Wallaby", "hex": "#777573", "sa": 0.64, "finish": "Classic"}, {"name": "Basalt", "hex": "#65676A", "sa": 0.67, "finish": "Classic"}, {"name": "Woodland Grey", "hex": "#434541", "sa": 0.7, "finish": "Classic"}, {"name": "Monument", "hex": "#2C2D31", "sa": 0.73, "finish": "Classic"}, {"name": "Night Sky", "hex": "#000000", "sa": 0.95, "finish": "Classic"}, {"name": "Ironstone", "hex": "#353E4C", "sa": 0.73, "finish": "Classic"}, {"name": "Deep Ocean", "hex": "#2B3A4F", "sa": 0.74, "finish": "Classic"}, {"name": "Cottage Green", "hex": "#22493A", "sa": 0.73, "finish": "Classic"}, {"name": "Pale Eucalypt", "hex": "#76816D", "sa": 0.6, "finish": "Classic"}, {"name": "Manor Red", "hex": "#5E1912", "sa": 0.7, "finish": "Classic"}, {"name": "Bluegum", "hex": "#879295", "sa": 0.59, "finish": "Matt"}, {"name": "Shale Grey", "hex": "#BCC1BC", "sa": 0.46, "finish": "Matt"}, {"name": "Surfmist", "hex": "#E4E6DB", "sa": 0.35, "finish": "Matt"}, {"name": "Monument", "hex": "#262C2A", "sa": 0.79, "finish": "Matt"}, {"name": "Basalt", "hex": "#5F6260", "sa": 0.71, "finish": "Matt"}, {"name": "Dune", "hex": "#B2ABA2", "sa": 0.48, "finish": "Matt"}];
+var grid=document.getElementById('cbGrid'),thumbs=document.getElementById('cbThumbs'),view=document.getElementById('cbView'),
+canvas=document.getElementById('cbCanvas'),ctx=canvas.getContext('2d'),idx=0,filter='All',raf=null,t0=performance.now(),
+reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lum(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255}
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
+ function c(v){return Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)))}
+ return 'rgb('+c(r)+','+c(g)+','+c(b)+')'}
+function renderGrid(){grid.innerHTML='';COLOURS.forEach(function(c,i){if(filter!=='All'&&c.finish!==filter)return;
+ var b=document.createElement('button');b.className='cb-swatch';b.setAttribute('aria-label','View '+c.name+' '+c.finish+' finish full screen');
+ b.innerHTML='<i class="cb-dot" style="background:'+c.hex+'"></i><b>'+c.name+'</b><span>'+c.finish+' finish · SA '+c.sa.toFixed(2)+'</span>';
+ b.onclick=function(e){open(i,e)};grid.appendChild(b)})}
+function renderThumbs(){thumbs.innerHTML='';COLOURS.forEach(function(c,i){
+ var b=document.createElement('button');b.className='cb-thumb';b.setAttribute('aria-current',i===idx?'true':'false');
+ b.setAttribute('aria-label',c.name+' '+c.finish);
+ b.innerHTML='<i style="background:'+c.hex+'"></i><span>'+c.name+'</span>';
+ b.onclick=function(){select(i)};thumbs.appendChild(b)})}
+document.querySelectorAll('.cb-tab').forEach(function(tab){tab.onclick=function(){
+ document.querySelectorAll('.cb-tab').forEach(function(x){x.setAttribute('aria-pressed','false')});
+ tab.setAttribute('aria-pressed','true');filter=tab.dataset.filter;renderGrid()}});
+var grain=document.createElement('canvas');grain.width=grain.height=180;
+(function(){var g=grain.getContext('2d'),id=g.createImageData(180,180);
+ for(var i=0;i<id.data.length;i+=4){var v=118+Math.random()*90;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=16}
+ g.putImageData(id,0,0)})();
+function resize(){var d=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)}
+function draw(now){var c=COLOURS[idx],w=innerWidth,h=innerHeight,
+ motion=reduced?0:+document.getElementById('cbMotion').value,
+ t=(now-t0)/1000*(0.25+motion/38),amp=motion/100;
+ ctx.fillStyle=c.hex;ctx.fillRect(0,0,w,h);
+ // drifting light pools (wind across the finish)
+ for(var k=0;k<5;k++){var x=w*(0.5+0.55*Math.sin(t*0.35+k*1.7)),y=h*(0.42+0.4*Math.cos(t*0.27+k*2.3)),r=Math.max(w,h)*(0.34+0.1*Math.sin(t+k));
+  var gr=ctx.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,k%2?shade(c.hex,0.20+0.16*amp):shade(c.hex,-0.16-0.12*amp));
+  gr.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=0.5;ctx.fillStyle=gr;ctx.fillRect(0,0,w,h)}
+ ctx.globalAlpha=1;
+ // rippling sheen bands
+ ctx.save();ctx.translate(w/2,h/2);ctx.rotate(-0.32);
+ for(var j=-8;j<9;j++){var bx=j*130+Math.sin(t*1.4+j)*46*amp;
+  var lg=ctx.createLinearGradient(bx-55,0,bx+55,0);
+  lg.addColorStop(0,'rgba(255,255,255,0)');
+  lg.addColorStop(0.5,'rgba(255,255,255,'+(0.05+0.13*amp)+')');
+  lg.addColorStop(1,'rgba(0,0,0,'+(0.03+0.07*amp)+')');
+  ctx.fillStyle=lg;ctx.fillRect(bx-55,-h,110,h*2)}
+ ctx.restore();
+ // powder-coat grain
+ ctx.globalAlpha=0.55;var pat=ctx.createPattern(grain,'repeat');
+ ctx.save();ctx.translate((t*14)%180,(t*7)%180);ctx.fillStyle=pat;
+ ctx.fillRect(-180,-180,w+360,h+360);ctx.restore();ctx.globalAlpha=1;
+ if(view.classList.contains('open')&&!reduced)raf=requestAnimationFrame(draw)}
+function select(i){idx=(i+COLOURS.length)%COLOURS.length;var c=COLOURS[idx];
+ document.getElementById('cbName').textContent=c.name;
+ document.getElementById('cbFinish').textContent=c.finish+' finish';
+ document.getElementById('cbSA').textContent='SA '+c.sa.toFixed(2)+(c.sa<=0.45?' · cooler in sun':'');
+ document.getElementById('cbHex').textContent=c.hex;
+ renderThumbs();var cur=thumbs.children[idx];if(cur)cur.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
+ if(reduced)draw(performance.now())}
+function open(i,e){if(e){view.style.setProperty('--ox',(e.clientX/innerWidth*100)+'%');
+ view.style.setProperty('--oy',(e.clientY/innerHeight*100)+'%')}
+ view.classList.add('open');document.body.style.overflow='hidden';resize();select(i);
+ cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(draw);
+ document.getElementById('cbClose').focus()}
+function close(){view.classList.remove('open');document.body.style.overflow='';cancelAnimationFrame(raf)}
+document.getElementById('cbClose').onclick=close;
+document.getElementById('cbPrev').onclick=function(){select(idx-1)};
+document.getElementById('cbNext').onclick=function(){select(idx+1)};
+var slider=document.getElementById('cbMotion');
+slider.oninput=function(){document.getElementById('cbMotionVal').textContent=slider.value;if(reduced)draw(performance.now())};
+if(reduced){slider.disabled=true;document.getElementById('cbMotionVal').textContent='off'}
+addEventListener('resize',function(){if(view.classList.contains('open')){resize();if(reduced)draw(performance.now())}});
+addEventListener('keydown',function(e){if(!view.classList.contains('open'))return;
+ if(e.key==='Escape')close();if(e.key==='ArrowRight')select(idx+1);if(e.key==='ArrowLeft')select(idx-1)});
+var tx=null;view.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+view.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>55&&e.target===canvas)select(idx+(dx<0?1:-1));tx=null},{passive:true});
+renderGrid();renderThumbs();
+})();
+</script>
+<!-- COLOUR-BOARDS-END --><footer><div class="wrap"><p><b>TADMELB Fence and Gate</b> · Unit 5, 17 Monterey Road, Dandenong South VIC 3175 · <a href="tel:+61424163678">0424 163 678</a> · <a href="mailto:tadmelbconstruction@gmail.com">tadmelbconstruction@gmail.com</a></p></div></footer>
+<script>
+/* Animated pointer drawing attention to the 3D Design button */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var btn = document.querySelector('.tab3d');
+  if (!btn) return;
+  var stopped = false, cycles = 0, MAX = 5, timer = null;
+  var ptr = document.createElement('div');
+  ptr.className = 'attn-pointer'; ptr.setAttribute('aria-hidden','true');
+  ptr.innerHTML = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 3l14 7.5-6.2 1.6L9.5 19 5 3z" fill="#fff" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.8 12.1L17 20" stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round"/></svg><span class="attn-tag">Try the 3D estimate</span>';
+  var rip = document.createElement('div');
+  rip.className = 'attn-ripple'; rip.setAttribute('aria-hidden','true');
+  document.body.appendChild(rip); document.body.appendChild(ptr);
+  function stop(){ stopped = true; if (timer) clearTimeout(timer); ptr.style.opacity = '0'; }
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){ window.addEventListener(ev, stop, {passive:true, once:true}); });
+  window.addEventListener('scroll', function(){ if (window.scrollY > 90) stop(); }, {passive:true});
+  function place(x, y, s, rot){ ptr.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + s + ')'; }
+  function cycle(){
+    if (stopped || cycles >= MAX || document.hidden) { if (!stopped && cycles < MAX) timer = setTimeout(cycle, 3000); return; }
+    cycles++;
+    var r = btn.getBoundingClientRect();
+    if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight) { timer = setTimeout(cycle, 4000); return; }
+    var tx = r.left + r.width * 0.72, ty = r.top + r.height * 0.55; /* tap point on button */
+    var sx = tx + 90, sy = ty + 110; /* approach from below-right */
+    ptr.style.transition = 'none'; ptr.style.opacity = '0'; place(sx, sy, 1, 14);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      if (stopped) return;
+      ptr.style.transition = 'transform .95s cubic-bezier(.22,.9,.3,1), opacity .35s ease';
+      ptr.style.opacity = '1'; place(tx - 4, ty - 3, 1, 0);
+      setTimeout(function(){ /* tap */
+        if (stopped) return;
+        ptr.style.transition = 'transform .14s ease-in';
+        place(tx - 4, ty - 1, 0.82, 0);
+        rip.style.left = tx + 'px'; rip.style.top = ty + 'px';
+        rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go');
+        btn.classList.remove('attn-pulse'); void btn.offsetWidth; btn.classList.add('attn-pulse');
+        setTimeout(function(){
+          if (stopped) return;
+          ptr.style.transition = 'transform .5s ease-out, opacity .45s ease';
+          ptr.style.opacity = '0'; place(tx + 26, ty + 42, 1, 8);
+          timer = setTimeout(cycle, 5200); /* repeat every few seconds */
+        }, 260);
+      }, 1020);
+    }); });
+  }
+  timer = setTimeout(cycle, 1300);
+})();
+</script>
+<!-- TADMELB quote chatbot (guided, no AI API) -->
+<style>
+#tq-launch{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9990;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;display:flex;align-items:center}
+#tq-launch .tq-bubble{background:#fff;color:#17181a;font-weight:800;font-size:.92rem;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.28);margin-right:5px;position:relative;animation:tqpop .6s ease .8s both;white-space:nowrap}
+#tq-launch .tq-bubble:after{content:"";position:absolute;right:-6px;bottom:8px;border:7px solid transparent;border-left-color:#fff;border-right:0}
+#tq-launch .tq-bubble .x{position:absolute;top:-8px;left:-8px;width:18px;height:18px;border-radius:50%;background:#22242a;color:#fff;font-size:11px;line-height:18px;text-align:center}
+#tq-launch img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e3c478;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:tqbob 3.2s ease-in-out infinite;background:#2b2d33}
+#tq-launch:hover img{filter:brightness(1.07)}
+@keyframes tqpop{0%{opacity:0;transform:translateX(14px) scale(.85)}60%{opacity:1;transform:translateX(-3px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes tqbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+footer{padding-bottom:116px}
+@media(max-width:820px){#tq-launch{right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}#tq-launch img{width:60px;height:60px}#tq-launch .tq-bubble{font-size:.82rem;padding:8px 11px}footer{padding-bottom:176px}}
+#tq-panel{position:fixed;right:16px;bottom:16px;z-index:9991;width:min(392px,calc(100vw - 24px));height:min(620px,calc(100dvh - 24px));background:#f7f5f0;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;font-family:inherit;color:#17181a}
+#tq-panel.open{display:flex}
+@media(max-width:560px){#tq-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}}
+.tq-head{background:#22242a;color:#fff;padding:15px 18px 12px}
+.tq-head b{font-size:1.02rem}.tq-head small{display:block;color:#e3c478;font-size:.78rem;margin-top:2px}
+.tq-head .x{float:right;background:none;border:0;color:#fff;font-size:1.35rem;cursor:pointer;line-height:1;padding:2px 4px}
+.tq-prog{height:5px;background:rgba(255,255,255,.16);border-radius:99px;margin-top:11px;overflow:hidden}
+.tq-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24b,#e3c478);transition:width .35s ease}
+#tq-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px}
+.tq-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:.94rem;line-height:1.45;white-space:pre-line;word-wrap:break-word}
+.tq-bot{background:#fff;border:1px solid #e2ded2;border-bottom-left-radius:5px;align-self:flex-start}
+.tq-me{background:#c9a24b;color:#17181a;font-weight:600;border-bottom-right-radius:5px;align-self:flex-end}
+.tq-typing{align-self:flex-start;background:#fff;border:1px solid #e2ded2;border-radius:16px;border-bottom-left-radius:5px;padding:11px 14px}
+.tq-typing i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#c9a24b;animation:tqb 1s infinite}
+.tq-typing i:nth-child(2){animation-delay:.15s}.tq-typing i:nth-child(3){animation-delay:.3s;margin-right:0}
+@keyframes tqb{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+#tq-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 4px}
+.tq-chip{background:#fff;border:1.5px solid #c9a24b;color:#17181a;font-weight:700;font-size:.88rem;padding:9px 14px;border-radius:99px;cursor:pointer;font-family:inherit}
+.tq-chip:hover{background:#f3e8cf}
+.tq-foot{padding:10px 10px 12px;border-top:1px solid #e2ded2;background:#fff}
+.tq-row{display:flex;gap:8px;align-items:center}
+#tq-input{flex:1 1 auto;width:100%;min-width:0;border:1.5px solid #d8d2c2;border-radius:99px;padding:13px 18px;font-size:1rem;font-family:inherit;outline:none;background:#f7f5f0}
+#tq-input:focus{border-color:#c9a24b}
+#tq-send{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#e3c478,#c9a24b);border:0;color:#17181a;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(201,162,75,.45)}#tq-send svg{width:20px;height:20px;margin-left:2px}#tq-send:active{transform:scale(.94)}
+.tq-tools{display:flex;justify-content:space-between;margin-top:9px;font-size:.8rem}
+.tq-tools button{background:none;border:0;color:#5c5f66;cursor:pointer;font-family:inherit;padding:2px 4px}
+.tq-tools a{color:#8a6d1f;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.tq-typing i{animation:none}.tq-prog i{transition:none}#tq-launch img,#tq-launch .tq-bubble{animation:none}}
+</style>
+<button id="tq-launch" aria-haspopup="dialog" aria-label="Get a free quote — chat with TADMELB"><span class="tq-bubble" id="tq-bubble"><span class="x" id="tq-bubble-x" role="button" aria-label="Dismiss">×</span>Get Free Quote</span><img src="images/chatbot-mascot.webp" alt="TADMELB chatbot mascot"></button>
+<div id="tq-panel" role="dialog" aria-label="TADMELB quote assistant" aria-modal="false">
+  <div class="tq-head"><button class="x" id="tq-close" aria-label="Close chat">×</button>
+    <b>TADMELB Quote Assistant</b><small>Answer a few quick questions — Nathan will reply with next steps.</small>
+    <div class="tq-prog"><i id="tq-bar"></i></div></div>
+  <div id="tq-msgs" aria-live="polite"></div>
+  <div id="tq-chips"></div>
+  <div class="tq-foot"><div class="tq-row">
+    <input id="tq-input" type="text" placeholder="Type your answer…" autocomplete="off" enterkeyhint="send">
+    <button id="tq-send" aria-label="Send message"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button></div>
+    <div class="tq-tools"><span><button id="tq-back">← Back</button><button id="tq-restart">↺ Restart</button></span>
+    <a href="tel:+61424163678">📞 Call 0424 163 678</a></div></div>
+</div>
+<script>
+(function(){
+"use strict";
+var EMAIL='tadmelbconstruction@gmail.com',PHONE='0424 163 678';
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var launch=document.getElementById('tq-launch'),panel=document.getElementById('tq-panel'),
+msgs=document.getElementById('tq-msgs'),chipsEl=document.getElementById('tq-chips'),
+input=document.getElementById('tq-input'),bar=document.getElementById('tq-bar');
+var TYPES=['Fence','Gate & Automation','Pergola / Carport','Decking','Pool Fence','Powder Coating','Other'];
+var MEASURE={
+ 'Fence':'Roughly how long is the fence, and how high? e.g. "20m long, 1.8m high"',
+ 'Gate & Automation':'How wide is the opening, and how high should the gate be? e.g. "3.4m wide, 1.5m high"',
+ 'Pergola / Carport':'What size are you thinking? e.g. "6m x 4m"',
+ 'Decking':'Roughly what deck size? e.g. "5m x 4m"',
+ 'Pool Fence':'Roughly how many metres of pool fence, and is a gate included? e.g. "18m + 1 gate"',
+ 'Powder Coating':'What items need coating, and roughly how many / what size? e.g. "2 gates, 3m each"',
+ 'Other':'Tell me a little about the job — what needs doing, and any sizes you know.'};
+var MATERIAL={
+ 'Fence':['Colorbond','Aluminium slat','Timber','Not sure yet'],
+ 'Gate & Automation':['Aluminium','Steel','Timber','Not sure yet'],
+ 'Pergola / Carport':['Colorbond roof','Polycarbonate roof','Open beams','Not sure yet'],
+ 'Decking':['Composite','Merbau timber','Treated pine','Not sure yet'],
+ 'Pool Fence':['Glass','Aluminium tubular','Not sure yet'],
+ 'Powder Coating':['Monument','Night Sky','Surfmist','Other colour','Not sure yet'],
+ 'Other':['Not sure yet']};
+var TIMING=['ASAP','Within a month','1–3 months','Just researching'];
+var steps=[],answers={},idx=0,started=false,history=[];
+function buildSteps(){
+ steps=[
+  {key:'type',q:"Hi! I'm the TADMELB quote assistant 👋\nWhat would you like a quote for?",chips:TYPES},
+  {key:'suburb',q:'Which suburb is the job in? We service about 60km around Dandenong.'},
+  {key:'measure',q:function(){return MEASURE[answers.type]||MEASURE.Other;},chips:['Not sure — please measure']},
+  {key:'material',q:'Any material or colour preference?',chips:function(){return MATERIAL[answers.type]||MATERIAL.Other;}},
+  {key:'timing',q:'When are you hoping to get it done?',chips:TIMING},
+  {key:'name',q:'Great — nearly done. What\'s your name?'},
+  {key:'mobile',q:'Best mobile number for Nathan to reach you?',validate:function(v){
+     var d=v.replace(/[\s()-]/g,'');return /^(\+61|0)4\d{8}$/.test(d)?null:'That mobile looks a bit short — please check it (e.g. 04xx xxx xxx).';}},
+  {key:'email',q:'And your email, so we can send the written quote?',validate:function(v){
+     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?null:'That email doesn\'t look quite right — please check it.'}},
+  {key:'confirm',q:function(){return summaryText()+'\n\nShall I send this to Nathan?';},
+   chips:['✅ Send to Nathan','✏️ Start again']}
+ ];
+}
+function summaryText(){
+ return 'Here\'s your quote request:\n• Project: '+answers.type+
+ '\n• Suburb: '+answers.suburb+
+ '\n• Size: '+answers.measure+
+ '\n• Material/colour: '+answers.material+
+ '\n• Timing: '+answers.timing+
+ '\n• Name: '+answers.name+
+ '\n• Mobile: '+answers.mobile+
+ '\n• Email: '+answers.email;
+}
+function scrollDown(){msgs.scrollTop=msgs.scrollHeight;}
+function addMsg(text,who){var d=document.createElement('div');d.className='tq-m '+(who==='me'?'tq-me':'tq-bot');d.textContent=text;msgs.appendChild(d);scrollDown();return d;}
+function botSay(text,then){
+ if(reduced){addMsg(text,'bot');if(then)then();return;}
+ var t=document.createElement('div');t.className='tq-typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);scrollDown();
+ setTimeout(function(){t.remove();addMsg(text,'bot');if(then)then();},650);
+}
+function setChips(list){
+ chipsEl.innerHTML='';
+ (list||[]).forEach(function(c){var b=document.createElement('button');b.className='tq-chip';b.textContent=c;
+  b.onclick=function(){answer(c);};chipsEl.appendChild(b);});
+}
+function ask(){
+ var s=steps[idx];if(!s)return;
+ bar.style.width=Math.round(idx/(steps.length-1)*100)+'%';
+ var q=typeof s.q==='function'?s.q():s.q;
+ var ch=typeof s.chips==='function'?s.chips():s.chips;
+ botSay(q,function(){setChips(ch);input.focus({preventScroll:true});});
+}
+function answer(v){
+ v=(v||'').trim();if(!v)return;
+ var s=steps[idx];if(!s)return;
+ if(s.key==='confirm'){
+   addMsg(v,'me');setChips([]);
+   if(v.indexOf('Send')>-1){submit();}
+   else{restart();}
+   return;
+ }
+ if(s.validate){var err=s.validate(v);if(err){addMsg(v,'me');botSay(err);return;}}
+ addMsg(v,'me');setChips([]);input.value='';
+ history.push({idx:idx,key:s.key});
+ answers[s.key]=v;idx++;
+ ask();
+}
+
+/* Silent lead send: success ONLY on confirmed endpoint OK.
+   Web3Forms returns success:true only when the email is accepted. */
+function tqSendLead(payload){
+  function once(){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var to=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+    return fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(to)clearTimeout(to);
+      return r.text().then(function(txt){
+        var data={};try{data=JSON.parse(txt);}catch(e){}
+        var ok=r.ok&&(data.success===true||data.success==='true');
+        if(ok)return data;
+        var msg=(data.message||txt||'').toString();
+        var err=new Error(msg||('HTTP '+r.status));
+        err.activation=/activ/i.test(msg);
+        throw err;
+      });
+    },function(e){if(to)clearTimeout(to);throw e;});
+  }
+  return once().catch(function(e){
+    /* retry once for transient network/endpoint hiccups */
+    return new Promise(function(res){setTimeout(res,900);}).then(once);
+  });
+}
+function submit(){
+ bar.style.width='100%';
+ var body='New quote request from the TADMELB website chatbot.\n\n'+
+  'Project: '+answers.type+'\nSuburb: '+answers.suburb+'\nSize / measurements: '+answers.measure+
+  '\nMaterial / colour: '+answers.material+'\nTiming: '+answers.timing+
+  '\n\nName: '+answers.name+'\nMobile: '+answers.mobile+'\nEmail: '+answers.email+
+  '\n\nSource: website-chatbot\nPage: '+location.href+'\nTime: '+new Date().toLocaleString('en-AU');
+ var subject='Chatbot quote lead — '+answers.type+' in '+answers.suburb;
+ function mailto(){return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}
+ botSay('Sending to Nathan…',function(){
+  tqSendLead({
+    access_key:'761bea8f-69be-4fa5-9484-9a989f133cca',subject:subject,from_name:'TADMELB Website',botcheck:'',
+    name:answers.name,email:answers.email,mobile:answers.mobile,
+    project:answers.type,suburb:answers.suburb,measurements:answers.measure,
+    material_colour:answers.material,timing:answers.timing,
+    source:'website-chatbot',page:location.href,
+    submitted_at:new Date().toLocaleString('en-AU'),message:body
+  }).then(function(){
+   botSay('Thanks '+answers.name.split(' ')[0]+'! 🎉 Your quote request has been sent to Nathan. He\'ll reply with next steps. Prefer to talk? Call '+PHONE+'.',function(){
+    setChips(['↺ New quote']);
+    chipsEl.children[0].onclick=function(){restart();};
+   });
+  }).catch(function(){
+   botSay('⚠️ Not sent yet — your request has NOT reached Nathan. Please tap Try again, or call Nathan on '+PHONE+' so you don\'t lose your spot. As a last resort you can open your email app to send it yourself.',function(){
+    setChips(['🔄 Try again','📞 Call Nathan','📧 Open your email app to send']);
+    chipsEl.children[0].onclick=function(){setChips([]);submit();};
+    chipsEl.children[1].onclick=function(){location.href='tel:+61424163678';};
+    chipsEl.children[2].onclick=function(){location.href=mailto();};
+   });
+  });
+ });
+}
+function restart(){
+ answers={};history=[];idx=0;msgs.innerHTML='';setChips([]);buildSteps();ask();
+}
+function open(){
+ panel.classList.add('open');launch.style.display='none';
+ if(!started){started=true;buildSteps();ask();}
+ else input.focus({preventScroll:true});
+}
+function close(){panel.classList.remove('open');launch.style.display='flex';}
+launch.onclick=open;
+document.getElementById('tq-close').onclick=close;
+document.getElementById('tq-send').onclick=function(){answer(input.value);};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')answer(input.value);});
+document.getElementById('tq-restart').onclick=function(){if(started)restart();};
+document.getElementById('tq-back').onclick=function(){
+ if(!history.length)return;
+ var h=history.pop();delete answers[h.key];idx=h.idx;setChips([]);
+ botSay('No problem — let\'s redo that one.',function(){ask();});
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))close();});
+})();
+</script>
+<!-- /TADMELB quote chatbot -->
+</body></html>
